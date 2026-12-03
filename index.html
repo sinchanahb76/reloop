@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <title>ReLoop | E-waste, handled better</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="login-screen" class="login-layout" role="main">
+      <section class="login-story" aria-label="About ReLoop">
+        <a class="brand brand-light" href="#" aria-label="ReLoop home">
+          <span class="brand-mark" aria-hidden="true">↻</span>
+          <span>reloop<span class="brand-period">.</span></span>
+        </a>
+        <div class="story-content">
+          <span class="eyebrow eyebrow-light">A better next step for old tech</span>
+          <h1>Good things<br>deserve another<br><span>life.</span></h1>
+          <p>Find a collection option, arrange a handover, and keep track of what happens to your electronics.</p>
+        </div>
+        <div class="story-foot">
+          <span class="story-orbit" aria-hidden="true">↗</span>
+          <span>Thoughtful collection.<br>Clearer records.</span>
+          <span class="story-foot-note">A student project prototype</span>
+        </div>
+        <div class="story-decoration story-decoration-one" aria-hidden="true"></div>
+        <div class="story-decoration story-decoration-two" aria-hidden="true"></div>
+      </section>
+
+      <section class="login-panel">
+        <div class="mobile-brand">
+          <a class="brand" href="#" aria-label="ReLoop home">
+            <span class="brand-mark" aria-hidden="true">↻</span>
+            <span>reloop<span class="brand-period">.</span></span>
+          </a>
+          <span class="eyebrow">A better next step for old tech</span>
+        </div>
+        <div class="login-card">
+          <div class="login-heading">
+            <span class="eyebrow">WELCOME TO RELOOP</span>
+            <h2>Make room for<br>what’s next.</h2>
+            <p>Sign in to manage your e-waste journey.</p>
+          </div>
+          <div class="role-switch" role="tablist" aria-label="Choose account role">
+            <button class="role-option active" type="button" role="tab" aria-selected="true" data-role="user">I’m a user</button>
+            <button class="role-option" type="button" role="tab" aria-selected="false" data-role="admin">I’m an admin</button>
+          </div>
+          <form id="login-form">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="username" value="alex@reloop.demo" required>
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" value="demo123" required>
+              <button id="toggle-password" class="password-toggle" type="button" aria-label="Show password">Show</button>
+            </div>
+            <button class="button button-primary login-submit" type="submit">Continue <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="demo-hint">
+            <span class="demo-dot" aria-hidden="true"></span>
+            <p><strong>Demo access</strong><br><span id="demo-credentials">alex@reloop.demo · demo123</span></p>
+          </div>
+          <p class="prototype-note">Prototype only: sign-in and records are stored in this browser. No real accounts, collection partners, or recycling outcomes are verified.</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="app-screen" class="app-layout" hidden>
+      <aside class="sidebar">
+        <a class="brand sidebar-brand" href="#" aria-label="ReLoop home">
+          <span class="brand-mark" aria-hidden="true">↻</span>
+          <span>reloop<span class="brand-period">.</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation"></nav>
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon" aria-hidden="true">?</span>
+            <strong>Need a hand?</strong>
+            <p>Collection details in this demo are examples.</p>
+          </div>
+          <div class="account-row">
+            <div id="account-avatar" class="avatar">A</div>
+            <div class="account-copy">
+              <strong id="account-name">Alex Morgan</strong>
+              <span id="account-role">Personal account</span>
+            </div>
+            <button id="logout-button" class="icon-button logout-button" type="button" aria-label="Sign out" title="Sign out">↗</button>
+          </div>
+        </div>
+      </aside>
+      <section class="main-area">
+        <header class="topbar">
+          <div class="breadcrumb"><span>ReLoop</span><span class="breadcrumb-divider">/</span><strong id="current-section">Overview</strong></div>
+          <div class="topbar-right">
+            <span class="prototype-badge"><span aria-hidden="true">●</span> DEMO DATA</span>
+            <div class="topbar-date" id="today-date"></div>
+          </div>
+        </header>
+        <main id="page-content" class="page-content" tabindex="-1"></main>
+      </section>
+    </div>
+    <dialog id="history-dialog" class="history-dialog" aria-labelledby="history-title">
+      <div class="history-dialog-header">
+        <div><span class="eyebrow">ITEM TRACKING</span><h2 id="history-title">Item tracking</h2></div>
+        <form method="dialog"><button class="icon-button" aria-label="Close status history">×</button></form>
+      </div>
+      <div class="qr-preview">
+        <div id="item-qr" class="qr-code" role="img"></div>
+        <div class="qr-details">
+          <span class="eyebrow">UNIQUE ITEM ID</span>
+          <strong id="item-qr-id"></strong>
+          <p>Scan this code to read the item ID. It contains no personal details.</p>
+          <button id="download-qr" class="button button-secondary" type="button">Download QR</button>
+        </div>
+      </div>
+      <div class="history-section-heading"><h3>Status timeline</h3></div>
+      <div id="history-content"></div>
+      <p class="prototype-note">This QR code identifies the item in this demo. Status history does not verify a real handover.</p>
+    </dialog>
+  </body>
+</html>
