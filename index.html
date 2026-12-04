@@ -12,9 +12,187 @@
   <body>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <div id="login-screen" class="login-layout" role="main">
+    <main id="landing-page" class="landing-page">
+      <header class="landing-header">
+        <a class="landing-brand" href="#home" aria-label="ReLoop home">
+          <span class="landing-brand-mark" aria-hidden="true">↻</span>
+          <span>ReLoop<span class="landing-brand-period">.</span></span>
+        </a>
+        <button class="landing-menu-toggle" type="button" aria-expanded="false" aria-controls="landing-nav" aria-label="Open navigation">
+          <span></span><span></span>
+        </button>
+        <nav id="landing-nav" class="landing-nav" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#features">Features</a>
+          <a href="#about">About Us</a>
+          <a href="#impact">Impact</a>
+        </nav>
+        <div class="landing-actions">
+          <a class="landing-login-link" href="#login">Log in</a>
+          <a class="landing-button landing-button-dark" href="#login">Get started <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <section id="home" class="landing-hero">
+        <div class="landing-hero-copy">
+          <div class="landing-eyebrow"><span class="landing-eyebrow-dot"></span> A smarter loop for old tech</div>
+          <h1>Give your e-waste<br>a <span>second life.</span></h1>
+          <p>Transform electronic waste into valuable resources. ReLoop connects individuals, mediators, collectors and recycling centres to create a smarter and more sustainable electronic waste management ecosystem.</p>
+          <div class="landing-hero-actions">
+            <a class="landing-button landing-button-green" href="#login">Start recycling <span aria-hidden="true">↗</span></a>
+            <a class="landing-text-link" href="#how-it-works"><span class="landing-play" aria-hidden="true">↓</span> Explore how it works</a>
+          </div>
+          <div class="landing-proof">
+            <span class="landing-proof-icon" aria-hidden="true">✳</span>
+            <span>Thoughtful collection.<br><strong>Clearer records.</strong></span>
+            <span class="landing-proof-divider"></span>
+            <span class="landing-proof-note">A student project prototype</span>
+          </div>
+        </div>
+        <div class="landing-hero-art" aria-label="Illustration of electronic devices entering a circular reuse cycle" role="img">
+          <div class="landing-art-halo"></div>
+          <div class="landing-art-label landing-art-label-top"><span>01</span> KEEP GOOD TECH IN CIRCULATION</div>
+          <div class="landing-art-orbit landing-art-orbit-one"></div>
+          <div class="landing-art-orbit landing-art-orbit-two"></div>
+          <div class="landing-device landing-phone">
+            <div class="landing-phone-camera"></div>
+            <div class="landing-phone-screen"><span>RE</span><i>LOOP</i><b>↻</b></div>
+          </div>
+          <div class="landing-device landing-laptop">
+            <div class="landing-laptop-screen">
+              <span class="landing-laptop-camera"></span>
+              <span class="landing-laptop-leaf" aria-hidden="true">↗</span>
+              <span class="landing-laptop-caption">A better<br>next step.</span>
+              <span class="landing-laptop-line"></span>
+            </div>
+            <div class="landing-laptop-base"></div>
+          </div>
+          <div class="landing-recycle-badge" aria-hidden="true">↻</div>
+          <div class="landing-art-chip landing-chip-top"><span class="landing-chip-icon">⌁</span><span><strong>Thoughtful by design</strong><small>From handover to next use</small></span></div>
+          <div class="landing-art-chip landing-chip-bottom"><span class="landing-chip-check">✓</span><span><strong>One item at a time</strong><small>Every journey starts somewhere</small></span></div>
+          <div class="landing-art-spark landing-spark-one">✳</div>
+          <div class="landing-art-spark landing-spark-two">✦</div>
+          <div class="landing-art-label landing-art-label-bottom">REUSE <span>·</span> REPAIR <span>·</span> RECYCLE</div>
+        </div>
+        <div class="landing-pillars" aria-label="Our principles">
+          <div><span class="landing-pillar-number">01</span><span><strong>Responsible collection</strong><small>Make a better handover</small></span></div>
+          <div><span class="landing-pillar-number">02</span><span><strong>Smarter recovery</strong><small>Give useful materials a path</small></span></div>
+          <div><span class="landing-pillar-number">03</span><span><strong>A sustainable future</strong><small>Build more mindful habits</small></span></div>
+        </div>
+      </section>
+
+      <section id="about" class="landing-section landing-challenge">
+        <div class="landing-section-intro">
+          <span class="landing-kicker">WHY RELOOP</span>
+          <h2>Electronic waste is a<br>growing challenge.</h2>
+          <p>When old electronics have nowhere clear to go, useful materials and better outcomes can get lost along the way.</p>
+          <a class="landing-inline-link" href="#how-it-works">See how ReLoop helps <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="landing-challenge-grid">
+          <article class="landing-challenge-card"><span class="landing-card-icon landing-icon-coral" aria-hidden="true">⌁</span><h3>Devices go the wrong way</h3><p>Unclear disposal options can leave electronics outside a responsible collection process.</p></article>
+          <article class="landing-challenge-card"><span class="landing-card-icon landing-icon-amber" aria-hidden="true">◇</span><h3>Materials lose their value</h3><p>Reusable parts and recoverable materials can be overlooked when items are discarded.</p></article>
+          <article class="landing-challenge-card"><span class="landing-card-icon landing-icon-blue" aria-hidden="true">⌖</span><h3>Coordination is fragmented</h3><p>People, collectors and recovery centres need a clearer way to coordinate each handover.</p></article>
+          <article class="landing-challenge-card"><span class="landing-card-icon landing-icon-violet" aria-hidden="true">◉</span><h3>Trust and safety matter</h3><p>Responsible handling includes both environmental care and attention to personal data.</p></article>
+        </div>
+        <div class="landing-solution-strip">
+          <span class="landing-solution-mark" aria-hidden="true">↻</span>
+          <div><strong>One clearer path from old tech to its next best use.</strong><p>ReLoop brings item registration, coordination and status tracking into one organized digital experience.</p></div>
+          <a href="#features" aria-label="Explore ReLoop features">↗</a>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="landing-section landing-process">
+        <div class="landing-centered-heading">
+          <span class="landing-kicker">A CLEARER JOURNEY</span>
+          <h2>Good things happen<br>when the steps connect.</h2>
+          <p>From the first item details to its next destination, everyone has a part to play.</p>
+        </div>
+        <div class="landing-steps">
+          <article class="landing-step"><div class="landing-step-top"><span class="landing-step-icon" aria-hidden="true">＋</span><span class="landing-step-number">01</span></div><h3>Register e-waste</h3><p>Users add an item with its description, condition and location.</p></article>
+          <article class="landing-step"><div class="landing-step-top"><span class="landing-step-icon" aria-hidden="true">⌘</span><span class="landing-step-number">02</span></div><h3>Coordinate collection</h3><p>Mediators coordinate requests and arrange suitable receivers.</p></article>
+          <article class="landing-step"><div class="landing-step-top"><span class="landing-step-icon" aria-hidden="true">⌕</span><span class="landing-step-number">03</span></div><h3>Inspect each item</h3><p>Receivers record whether a device works, needs repair or cannot be reused.</p></article>
+          <article class="landing-step"><div class="landing-step-top"><span class="landing-step-icon" aria-hidden="true">⇢</span><span class="landing-step-number">04</span></div><h3>Collect and process</h3><p>Items are collected and directed toward an appropriate destination.</p></article>
+          <article class="landing-step"><div class="landing-step-top"><span class="landing-step-icon" aria-hidden="true">↻</span><span class="landing-step-number">05</span></div><h3>Reuse or recycle</h3><p>Working devices can be reused, repairable ones restored, and others responsibly recycled.</p></article>
+        </div>
+      </section>
+
+      <section id="features" class="landing-section landing-features">
+        <div class="landing-feature-heading">
+          <div><span class="landing-kicker">THE RELOOP TOOLKIT</span><h2>Everything in its<br>right place.</h2></div>
+          <p>Simple, connected tools that help each person move an item forward with more clarity.</p>
+        </div>
+        <div class="landing-feature-grid">
+          <article class="landing-feature-card"><span class="landing-feature-icon" aria-hidden="true">▧</span><h3>Smart item registration</h3><p>Capture the details that make an e-waste item easier to identify and manage.</p></article>
+          <article class="landing-feature-card"><span class="landing-feature-icon" aria-hidden="true">⌘</span><h3>Mediator coordination</h3><p>Keep collection requests and receiver assignments moving in one place.</p></article>
+          <article class="landing-feature-card"><span class="landing-feature-icon" aria-hidden="true">✓</span><h3>Condition verification</h3><p>Record whether an item is working, repairable or ready for recycling.</p></article>
+          <article class="landing-feature-card"><span class="landing-feature-icon" aria-hidden="true">▦</span><h3>QR-based item tracking</h3><p>Give each item a scannable identifier and a readable status history.</p></article>
+          <article class="landing-feature-card"><span class="landing-feature-icon" aria-hidden="true">◷</span><h3>Collection scheduling</h3><p>Make pickup and drop-off preferences easier to coordinate.</p></article>
+          <article class="landing-feature-card"><span class="landing-feature-icon" aria-hidden="true">⚒</span><h3>Repair and reuse</h3><p>Help working and repairable devices find a route beyond disposal.</p></article>
+          <article class="landing-feature-card"><span class="landing-feature-icon" aria-hidden="true">▤</span><h3>Impact insights</h3><p>Build a clearer picture of recovery activity as verified data becomes available.</p></article>
+          <article class="landing-feature-card"><span class="landing-feature-icon" aria-hidden="true">◈</span><h3>Responsible disposal</h3><p>Keep item histories and handling details organized from registration onward.</p></article>
+        </div>
+      </section>
+
+      <section class="landing-section landing-roles">
+        <div class="landing-centered-heading">
+          <span class="landing-kicker">ONE SHARED MISSION</span>
+          <h2>Different roles. One better loop.</h2>
+          <p>ReLoop gives each participant a clear place in the e-waste journey.</p>
+        </div>
+        <div class="landing-role-grid">
+          <article class="landing-role-card"><span class="landing-role-icon" aria-hidden="true">♙</span><span class="landing-role-tag">01 / CONTRIBUTE</span><h3>User</h3><p>Register electronic waste and follow the progress of each request.</p><a href="#login">Start with your item <span aria-hidden="true">↗</span></a></article>
+          <article class="landing-role-card"><span class="landing-role-icon" aria-hidden="true">⌘</span><span class="landing-role-tag">02 / COORDINATE</span><h3>Mediator</h3><p>Coordinate collection requests and manage receiver assignments.</p><a href="#how-it-works">Explore the process <span aria-hidden="true">↗</span></a></article>
+          <article class="landing-role-card"><span class="landing-role-icon" aria-hidden="true">⌕</span><span class="landing-role-tag">03 / VERIFY</span><h3>Receiver</h3><p>Inspect electronics and record their working or repair condition.</p><a href="#features">Explore the toolkit <span aria-hidden="true">↗</span></a></article>
+          <article class="landing-role-card"><span class="landing-role-icon" aria-hidden="true">▤</span><span class="landing-role-tag">04 / OVERSEE</span><h3>Admin</h3><p>Manage users, operations and platform activity from one workspace.</p><a href="#login">Open the demo <span aria-hidden="true">↗</span></a></article>
+        </div>
+      </section>
+
+      <section id="impact" class="landing-section landing-impact">
+        <div class="landing-impact-copy">
+          <span class="landing-kicker">MEASURE WHAT MATTERS</span>
+          <h2>Small actions.<br>A greener tomorrow.</h2>
+          <p>Better decisions start with clear records. ReLoop is designed to make recovery activity easier to follow as verified information becomes available.</p>
+          <span class="landing-coming-soon"><span></span> Impact reporting coming soon</span>
+        </div>
+        <div class="landing-impact-board">
+          <div class="landing-board-top"><span><i></i> IMPACT OVERVIEW</span><span class="landing-board-tag">NOT LIVE DATA</span></div>
+          <div class="landing-board-title"><strong>A little more circular.</strong><span>Project preview</span></div>
+          <div class="landing-impact-metrics">
+            <div><span class="landing-metric-icon" aria-hidden="true">▧</span><span class="landing-metric-label">E-waste collected</span><strong>—</strong><small>Awaiting verified data</small></div>
+            <div><span class="landing-metric-icon" aria-hidden="true">↻</span><span class="landing-metric-label">Items reused</span><strong>—</strong><small>Awaiting verified data</small></div>
+            <div><span class="landing-metric-icon" aria-hidden="true">⚒</span><span class="landing-metric-label">Items repaired</span><strong>—</strong><small>Awaiting verified data</small></div>
+            <div><span class="landing-metric-icon" aria-hidden="true">◇</span><span class="landing-metric-label">Items recycled</span><strong>—</strong><small>Awaiting verified data</small></div>
+          </div>
+          <div class="landing-board-foot"><span>Illustrative dashboard preview</span><span>Verified metrics are not yet available</span></div>
+        </div>
+      </section>
+
+      <section class="landing-cta">
+        <div class="landing-cta-orbit" aria-hidden="true">↻</div>
+        <span class="landing-kicker">MAKE THE NEXT MOVE COUNT</span>
+        <h2>Don't let old electronics<br>become waste.</h2>
+        <p>Join ReLoop and help build a cleaner, smarter and more sustainable future.</p>
+        <div class="landing-cta-actions"><a class="landing-button landing-button-lime" href="#login">Join ReLoop <span aria-hidden="true">↗</span></a><a href="#login" class="landing-cta-secondary">Start recycling</a></div>
+      </section>
+
+      <footer class="landing-footer">
+        <div class="landing-footer-main">
+          <div class="landing-footer-brand">
+            <a class="landing-brand" href="#home" aria-label="ReLoop home"><span class="landing-brand-mark" aria-hidden="true">↻</span><span>ReLoop<span class="landing-brand-period">.</span></span></a>
+            <p>A smarter journey for electronic waste — from first handover to its next best use.</p>
+            <span class="landing-footer-prototype">A student project prototype</span>
+          </div>
+          <div class="landing-footer-links"><strong>Explore</strong><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#about">About us</a><a href="#impact">Impact</a></div>
+          <div class="landing-footer-links"><strong>Your ReLoop</strong><a href="#login">Log in</a><a href="#login">Start recycling</a><a href="#features">Item tracking</a><a href="#impact">Impact overview</a></div>
+        </div>
+        <div class="landing-footer-bottom"><span>© 2026 ReLoop. Built for a more circular future.</span><a href="#home">Back to top ↑</a></div>
+      </footer>
+    </main>
+
+    <div id="login-screen" class="login-layout" role="main" hidden>
       <section class="login-story" aria-label="About ReLoop">
-        <a class="brand brand-light" href="#" aria-label="ReLoop home">
+        <a class="brand brand-light" href="#home" data-home aria-label="ReLoop home">
           <span class="brand-mark" aria-hidden="true">↻</span>
           <span>reloop<span class="brand-period">.</span></span>
         </a>
@@ -32,9 +210,9 @@
         <div class="story-decoration story-decoration-two" aria-hidden="true"></div>
       </section>
 
-      <section class="login-panel">
+      <section id="login" class="login-panel">
         <div class="mobile-brand">
-          <a class="brand" href="#" aria-label="ReLoop home">
+          <a class="brand" href="#home" data-home aria-label="ReLoop home">
             <span class="brand-mark" aria-hidden="true">↻</span>
             <span>reloop<span class="brand-period">.</span></span>
           </a>
@@ -97,7 +275,6 @@
         <header class="topbar">
           <div class="breadcrumb"><span>ReLoop</span><span class="breadcrumb-divider">/</span><strong id="current-section">Overview</strong></div>
           <div class="topbar-right">
-            <span class="prototype-badge"><span aria-hidden="true">●</span> DEMO DATA</span>
             <div class="topbar-date" id="today-date"></div>
           </div>
         </header>
