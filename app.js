@@ -27,6 +27,32 @@
     ]
   };
   const statuses = ['Registered', 'Pickup requested', 'Collected', 'Received', 'In transit', 'Handed over', 'Cancelled'];
+  const helpTopics = {
+    'register-item': {
+      title: 'Register an electronic item',
+      description: 'Choose Register an item in the sidebar, complete the item name, category, quantity, condition, location and collection preference, then select Register item. The app saves a demo record in this browser; it does not book a real collection.'
+    },
+    'request-collection': {
+      title: 'Request an e-waste collection',
+      description: 'When registering an item, choose Pickup as your collection preference to record a pickup request, or choose Drop-off. This prototype records your preference only; it does not schedule a real pickup or contact a collection partner.'
+    },
+    'track-items': {
+      title: 'Track registered items',
+      description: 'Open My items in the sidebar and select QR & history beside an item. The tracking window shows its item ID, QR code and recorded status timeline.'
+    },
+    'collection-statuses': {
+      title: 'Understand item collection statuses',
+      description: 'Registered means the item was added; Pickup requested records a pickup preference; Collected, Received, In transit and Handed over are subsequent workflow updates; Cancelled marks a cancelled record. These are demo status records and do not verify a real-world handover.'
+    },
+    'collection-options': {
+      title: 'View collection options',
+      description: 'Choose Collection options in the sidebar to browse the example locations, opening hours and accepted item types. The locations are illustrative; confirm details with an authorized local collection partner before travelling.'
+    },
+    'contact-support': {
+      title: 'Contact support',
+      description: 'Support contact information is not configured yet. No support email address or phone number is available in this app.'
+    }
+  };
   const navItems = {
     user: [
       { id: 'overview', label: 'Overview', icon: '⌂' },
@@ -63,6 +89,9 @@
   let data = loadData();
   const landingMenuToggle = document.querySelector('.landing-menu-toggle');
   const landingNav = document.querySelector('#landing-nav');
+  const helpDialog = document.querySelector('#help-dialog');
+  const helpTopicTitle = document.querySelector('#help-topic-title');
+  const helpTopicDescription = document.querySelector('#help-topic-description');
 
   function closeLandingMenu() {
     landingNav.classList.remove('is-open');
@@ -432,6 +461,29 @@
       activePage = button.dataset.page;
       renderPage();
     }
+  });
+
+  document.querySelector('#help-card').addEventListener('click', () => helpDialog.showModal());
+  document.querySelector('#close-help').addEventListener('click', () => helpDialog.close());
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && helpDialog.open) {
+      event.preventDefault();
+      helpDialog.close();
+    }
+  });
+  document.querySelector('.help-topic-list').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-help-topic]');
+    if (!button) return;
+    const topic = helpTopics[button.dataset.helpTopic];
+    if (!topic) {
+      console.error(`Unknown ReLoop help topic: ${button.dataset.helpTopic}`);
+      return;
+    }
+    document.querySelectorAll('.help-topic').forEach((topicButton) => {
+      topicButton.setAttribute('aria-pressed', String(topicButton === button));
+    });
+    helpTopicTitle.textContent = topic.title;
+    helpTopicDescription.textContent = topic.description;
   });
 
   elements.page.addEventListener('click', (event) => {
