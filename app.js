@@ -44,6 +44,7 @@
   };
 
   const elements = {
+    landingPage: document.querySelector('#landing-page'),
     loginScreen: document.querySelector('#login-screen'),
     appScreen: document.querySelector('#app-screen'),
     loginForm: document.querySelector('#login-form'),
@@ -60,6 +61,29 @@
   let activePage = 'overview';
   let toastTimer;
   let data = loadData();
+  const landingMenuToggle = document.querySelector('.landing-menu-toggle');
+  const landingNav = document.querySelector('#landing-nav');
+
+  function closeLandingMenu() {
+    landingNav.classList.remove('is-open');
+    landingMenuToggle.setAttribute('aria-expanded', 'false');
+    landingMenuToggle.setAttribute('aria-label', 'Open navigation');
+  }
+
+  function showLanding() {
+    elements.landingPage.hidden = false;
+    elements.loginScreen.hidden = true;
+    closeLandingMenu();
+    if (location.hash !== '#home') history.replaceState(null, '', `${location.pathname}${location.search}#home`);
+  }
+
+  function showLogin() {
+    elements.landingPage.hidden = true;
+    elements.loginScreen.hidden = false;
+    closeLandingMenu();
+    if (location.hash !== '#login') history.pushState(null, '', `${location.pathname}${location.search}#login`);
+    elements.email.focus({ preventScroll: true });
+  }
 
   function loadData() {
     try {
@@ -313,6 +337,7 @@
   function openApp(user) {
     currentUser = user;
     activePage = 'overview';
+    elements.landingPage.hidden = true;
     elements.loginScreen.hidden = true;
     elements.appScreen.hidden = false;
     document.querySelector('#account-name').textContent = user.name;
@@ -320,6 +345,46 @@
     document.querySelector('#account-avatar').textContent = user.name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase();
     document.querySelector('#today-date').textContent = formatDate(new Date(), { weekday: 'short', month: 'short', day: 'numeric' });
     renderPage();
+  }
+
+  landingMenuToggle.addEventListener('click', () => {
+    const isOpen = landingMenuToggle.getAttribute('aria-expanded') === 'true';
+    landingMenuToggle.setAttribute('aria-expanded', String(!isOpen));
+    landingMenuToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+    landingNav.classList.toggle('is-open', !isOpen);
+  });
+
+  elements.landingPage.addEventListener('click', (event) => {
+    const loginLink = event.target.closest('a[href="#login"]');
+    if (loginLink) {
+      event.preventDefault();
+      showLogin();
+      return;
+    }
+    if (event.target.closest('.landing-nav a')) closeLandingMenu();
+  });
+
+  document.querySelectorAll('[data-home]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      showLanding();
+    });
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (!elements.appScreen.hidden) return;
+    if (location.hash === '#login') {
+      elements.landingPage.hidden = true;
+      elements.loginScreen.hidden = false;
+      closeLandingMenu();
+    } else if (elements.loginScreen.hidden) {
+      elements.landingPage.hidden = false;
+    }
+  });
+
+  if (location.hash === '#login') {
+    elements.landingPage.hidden = true;
+    elements.loginScreen.hidden = false;
   }
 
   document.querySelectorAll('.role-option').forEach((button) => {
@@ -473,7 +538,7 @@
     sessionStorage.removeItem(SESSION_KEY);
     currentUser = null;
     elements.appScreen.hidden = true;
-    elements.loginScreen.hidden = false;
+    showLanding();
     showToast('You have signed out.');
   });
 
