@@ -224,9 +224,14 @@
             <p>Sign in to manage your e-waste journey.</p>
           </div>
           <div class="role-switch" role="tablist" aria-label="Choose account role">
-            <button class="role-option active" type="button" role="tab" aria-selected="true" data-role="user">I’m a user</button>
-            <button class="role-option" type="button" role="tab" aria-selected="false" data-role="admin">I’m an admin</button>
+            <button class="role-option active" type="button" role="tab" aria-selected="true" data-role="seller">Seller</button>
+            <button class="role-option" type="button" role="tab" aria-selected="false" data-role="customer">Customer</button>
+            <button class="role-option" type="button" role="tab" aria-selected="false" data-role="service">Services</button>
+            <button class="role-option" type="button" role="tab" aria-selected="false" data-role="receiver">Receiver</button>
+            <button class="role-option" type="button" role="tab" aria-selected="false" data-role="mediator">Mediator</button>
+            <button class="role-option" type="button" role="tab" aria-selected="false" data-role="admin">Admin</button>
           </div>
+          <button id="demo-mode-toggle" class="text-button" type="button">Create a demo account</button>
           <form id="login-form">
             <label for="email">Email address</label>
             <input id="email" name="email" type="email" autocomplete="username" value="alex@reloop.demo" required>
